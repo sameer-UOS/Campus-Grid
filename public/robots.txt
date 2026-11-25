@@ -1,0 +1,7 @@
+# robots.txt for Campus Grid
+User-agent: *
+Allow: /
+
+# Note: The production domain is not yet configured.
+# Upon final domain configuration and DNS verification, uncomment and specify the absolute sitemap URL:
+# Sitemap: https://<verified-production-domain>/sitemap.xml
