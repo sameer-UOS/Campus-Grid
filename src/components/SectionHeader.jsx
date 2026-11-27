@@ -15,7 +15,7 @@ export default function SectionHeader({
         </span>
       )}
       
-      <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold font-heading text-navy tracking-tight leading-[1.2]">
+      <h2 className="text-2xl sm:text-4xl lg:text-[2.65rem] font-bold font-heading text-navy tracking-tight leading-[1.2]">
         {title}
       </h2>
 

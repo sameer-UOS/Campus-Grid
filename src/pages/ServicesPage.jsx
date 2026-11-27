@@ -71,7 +71,7 @@ export default function ServicesPage() {
             <span className="badge-label mb-4">
               Services &amp; Capabilities
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
               Digital services built to solve real business challenges.
             </h1>
             <p className="mt-5 text-base sm:text-lg lg:text-xl text-charcoal-600 leading-relaxed font-normal">
@@ -89,7 +89,7 @@ export default function ServicesPage() {
               </Link>
               <a
                 href="#services-list"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-surface hover:bg-slate-200/70 text-navy text-sm font-semibold border border-surface-border transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-surface hover:bg-surface-muted text-navy text-sm font-semibold border border-surface-border transition-all"
               >
                 <span>Explore All Services</span>
                 <Layers className="w-4 h-4 text-accent" />
@@ -316,7 +316,7 @@ export default function ServicesPage() {
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold font-heading text-white tracking-tight leading-tight max-w-2xl mx-auto">
               Ready to discuss your project requirements?
             </h2>
-            <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto font-normal">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg text-white/80 leading-relaxed max-w-xl mx-auto font-normal">
               Tell us what you are planning to build. We will review your goals and provide an honest assessment of how we can help.
             </p>
 
@@ -336,7 +336,7 @@ export default function ServicesPage() {
               </Link>
             </div>
 
-            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-slate-300">
+            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-white/80">
               <span>Direct inquiries:</span>
               <a
                 href="mailto:sameerkhan.builds@gmail.com"

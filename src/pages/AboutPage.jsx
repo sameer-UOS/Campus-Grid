@@ -60,7 +60,7 @@ export default function AboutPage() {
           <span className="inline-block text-xs sm:text-sm font-semibold text-accent tracking-wide uppercase mb-3">
             About Campus Grid
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
             Building digital solutions that help businesses work better.
           </h1>
           <p className="mt-5 text-base sm:text-lg lg:text-xl text-charcoal-600 leading-relaxed font-normal max-w-2xl mx-auto">
@@ -313,7 +313,7 @@ export default function AboutPage() {
       {/* 6. CLOSING CTA */}
       <section className="py-20 lg:py-28 bg-surface">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-surface-border p-8 sm:p-14 lg:p-16 text-center shadow-card">
+          <div className="bg-white rounded-3xl border border-surface-border p-6 sm:p-12 lg:p-16 text-center shadow-card">
             <span className="inline-block text-xs sm:text-sm font-semibold text-accent tracking-wide uppercase mb-3">
               Let's Connect
             </span>

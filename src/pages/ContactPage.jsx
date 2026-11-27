@@ -187,7 +187,7 @@ export default function ContactPage() {
             <span className="badge-label mb-4">
               Contact &amp; Inquiries
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
               Let&apos;s discuss your project.
             </h1>
             <p className="mt-5 text-base sm:text-lg lg:text-xl text-charcoal-600 leading-relaxed font-normal">
@@ -211,7 +211,7 @@ export default function ContactPage() {
                   Send a Project Inquiry
                 </h2>
                 <p className="text-sm text-charcoal-600 mb-8 font-normal leading-relaxed">
-                  Provide an overview of what you are planning. All fields marked with an asterisk (<span className="text-rose-500">*</span>) are required.
+                  Provide an overview of what you are planning. All fields marked with an asterisk (<span className="text-accent">*</span>) are required.
                 </p>
 
                 {validatedData ? (
@@ -295,14 +295,14 @@ export default function ContactPage() {
                       <div
                         role="alert"
                         tabIndex={-1}
-                        className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm flex items-start gap-2.5 animate-fadeIn"
+                        className="p-4 rounded-xl bg-accent-light/60 border border-accent text-navy text-xs sm:text-sm flex items-start gap-2.5 animate-fadeIn"
                       >
-                        <AlertCircle className="w-4 h-4 text-rose-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                        <AlertCircle className="w-4 h-4 text-accent-dark mt-0.5 flex-shrink-0" aria-hidden="true" />
                         <div>
                           <span className="font-semibold block mb-1">
                             Please correct the {Object.keys(errors).length} highlighted error{Object.keys(errors).length > 1 ? 's' : ''} to continue:
                           </span>
-                          <ul className="list-disc list-inside space-y-0.5 text-rose-700">
+                          <ul className="list-disc list-inside space-y-0.5 text-charcoal-700">
                             {Object.entries(errors).map(([field, msg]) => (
                               <li key={field}>{msg}</li>
                             ))}
@@ -318,7 +318,7 @@ export default function ContactPage() {
                           htmlFor="fullName"
                           className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2"
                         >
-                          Full Name <span className="text-rose-500">*</span>
+                          Full Name <span className="text-accent">*</span>
                         </label>
                         <input
                           id="fullName"
@@ -334,12 +334,12 @@ export default function ContactPage() {
                           placeholder="e.g. Alex Morgan"
                           className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none ${
                             touched.fullName && errors.fullName
-                              ? 'border-rose-500 bg-rose-50/20 focus:ring-2 focus:ring-rose-400'
+                              ? 'border-navy bg-surface focus:ring-2 focus:ring-accent'
                               : 'border-surface-border bg-white focus:ring-2 focus:ring-accent focus:border-transparent'
                           }`}
                         />
                         {touched.fullName && errors.fullName && (
-                          <p id="fullName-error" className="mt-1.5 text-xs text-rose-600 flex items-center gap-1">
+                          <p id="fullName-error" className="mt-1.5 text-xs text-navy font-medium flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                             <span>{errors.fullName}</span>
                           </p>
@@ -351,7 +351,7 @@ export default function ContactPage() {
                           htmlFor="email"
                           className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2"
                         >
-                          Email Address <span className="text-rose-500">*</span>
+                          Email Address <span className="text-accent">*</span>
                         </label>
                         <input
                           id="email"
@@ -367,12 +367,12 @@ export default function ContactPage() {
                           placeholder="name@company.com"
                           className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none ${
                             touched.email && errors.email
-                              ? 'border-rose-500 bg-rose-50/20 focus:ring-2 focus:ring-rose-400'
+                              ? 'border-navy bg-surface focus:ring-2 focus:ring-accent'
                               : 'border-surface-border bg-white focus:ring-2 focus:ring-accent focus:border-transparent'
                           }`}
                         />
                         {touched.email && errors.email && (
-                          <p id="email-error" className="mt-1.5 text-xs text-rose-600 flex items-center gap-1">
+                          <p id="email-error" className="mt-1.5 text-xs text-navy font-medium flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                             <span>{errors.email}</span>
                           </p>
@@ -429,7 +429,7 @@ export default function ContactPage() {
                         htmlFor="service"
                         className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2"
                       >
-                        Service Interested In <span className="text-rose-500">*</span>
+                        Service Interested In <span className="text-accent">*</span>
                       </label>
                       <select
                         id="service"
@@ -443,7 +443,7 @@ export default function ContactPage() {
                         onBlur={() => handleBlur('service')}
                         className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none ${
                           touched.service && errors.service
-                            ? 'border-rose-500 bg-rose-50/20 focus:ring-2 focus:ring-rose-400'
+                            ? 'border-navy bg-surface focus:ring-2 focus:ring-accent'
                             : 'border-surface-border bg-white text-charcoal-700 focus:ring-2 focus:ring-accent focus:border-transparent'
                         }`}
                       >
@@ -455,7 +455,7 @@ export default function ContactPage() {
                         ))}
                       </select>
                       {touched.service && errors.service && (
-                        <p id="service-error" className="mt-1.5 text-xs text-rose-600 flex items-center gap-1">
+                        <p id="service-error" className="mt-1.5 text-xs text-navy font-medium flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                           <span>{errors.service}</span>
                         </p>
@@ -468,7 +468,7 @@ export default function ContactPage() {
                         htmlFor="message"
                         className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2"
                       >
-                        Project Details or Questions <span className="text-rose-500">*</span>
+                        Project Details or Questions <span className="text-accent">*</span>
                       </label>
                       <textarea
                         id="message"
@@ -484,12 +484,12 @@ export default function ContactPage() {
                         placeholder="Tell us about what you want to build, existing systems, target deadlines, or specific problems you need to solve..."
                         className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none ${
                           touched.message && errors.message
-                            ? 'border-rose-500 bg-rose-50/20 focus:ring-2 focus:ring-rose-400'
+                            ? 'border-navy bg-surface focus:ring-2 focus:ring-accent'
                             : 'border-surface-border bg-white focus:ring-2 focus:ring-accent focus:border-transparent'
                         }`}
                       />
                       {touched.message && errors.message && (
-                        <p id="message-error" className="mt-1.5 text-xs text-rose-600 flex items-center gap-1">
+                        <p id="message-error" className="mt-1.5 text-xs text-navy font-medium flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                           <span>{errors.message}</span>
                         </p>
@@ -657,7 +657,7 @@ export default function ContactPage() {
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold font-heading text-white tracking-tight leading-tight max-w-2xl mx-auto">
               Want to see our work and capabilities first?
             </h2>
-            <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto font-normal">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg text-white/80 leading-relaxed max-w-xl mx-auto font-normal">
               Review our eight core service practices or explore our functional demonstration case studies to see how we approach real-world digital solutions.
             </p>
 

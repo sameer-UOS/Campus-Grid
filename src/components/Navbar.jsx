@@ -180,7 +180,7 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
-          className="relative z-50 md:hidden border-b border-surface-border bg-white shadow-elevated animate-fadeIn"
+          className="relative z-50 md:hidden border-b border-surface-border bg-white shadow-elevated animate-fadeIn max-h-[calc(100vh-5rem)] overflow-y-auto"
         >
           <div className="px-4 pt-3 pb-6 space-y-1 sm:px-6">
             {navLinks.map((link) => {
@@ -191,7 +191,7 @@ export default function Navbar() {
                   to={link.path}
                   onClick={closeMenu}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
                       ? 'bg-surface text-navy font-semibold border-l-4 border-accent'
                       : 'text-charcoal-700 hover:bg-surface hover:text-navy'

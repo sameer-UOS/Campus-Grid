@@ -60,7 +60,7 @@ export default function PortfolioPage() {
             <span className="badge-label mb-4">
               Work &amp; Case Studies
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
               Demonstration projects showcasing our technical capabilities.
             </h1>
             <p className="mt-5 text-base sm:text-lg lg:text-xl text-charcoal-600 leading-relaxed font-normal">
@@ -78,7 +78,7 @@ export default function PortfolioPage() {
               </Link>
               <a
                 href="#portfolio-projects"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-surface hover:bg-slate-200/70 text-navy text-sm font-semibold border border-surface-border transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-surface hover:bg-surface-muted text-navy text-sm font-semibold border border-surface-border transition-all"
               >
                 <span>Browse All Projects</span>
                 <Layers className="w-4 h-4 text-accent" />
@@ -120,7 +120,7 @@ export default function PortfolioPage() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedFilter(category)}
-                    className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    className={`min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       isSelected
                         ? 'bg-navy text-white border-navy shadow-subtle'
                         : 'bg-white text-charcoal-700 border-surface-border hover:border-accent hover:text-navy'
@@ -166,7 +166,7 @@ export default function PortfolioPage() {
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-3xl border border-surface-border p-12 text-center max-w-xl mx-auto shadow-subtle">
+            <div className="bg-white rounded-3xl border border-surface-border p-6 sm:p-12 text-center max-w-xl mx-auto shadow-subtle">
               <div className="w-14 h-14 rounded-2xl bg-surface text-accent flex items-center justify-center mx-auto mb-4 border border-surface-border">
                 <FolderOpen className="w-7 h-7" aria-hidden="true" />
               </div>
@@ -211,7 +211,7 @@ export default function PortfolioPage() {
             <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold font-heading text-white tracking-tight leading-tight max-w-2xl mx-auto">
               Have a project in mind? Let&apos;s build something dependable.
             </h2>
-            <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto font-normal">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg text-white/80 leading-relaxed max-w-xl mx-auto font-normal">
               Tell us what you are planning. We will explore your requirements, suggest the most practical technical architecture, and discuss transparent next steps.
             </p>
 
@@ -231,7 +231,7 @@ export default function PortfolioPage() {
               </Link>
             </div>
 
-            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-slate-300">
+            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-white/80">
               <span>Direct inquiries:</span>
               <a
                 href="mailto:sameerkhan.builds@gmail.com"

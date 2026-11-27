@@ -157,7 +157,7 @@ export default function ProjectModal({
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="px-2 text-[11px] font-medium text-slate-300">
+                  <span className="px-2 text-[11px] font-medium text-white/80">
                     {currentIndex + 1} / {totalProjects}
                   </span>
                   <button
@@ -285,7 +285,7 @@ export default function ProjectModal({
                   disabled={!hasPrev}
                   className={`min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-accent ${
                     hasPrev
-                      ? 'bg-white border-surface-border text-navy hover:bg-slate-50'
+                      ? 'bg-white border-surface-border text-navy hover:bg-surface'
                       : 'bg-surface border-surface-border/50 text-charcoal-400 cursor-not-allowed opacity-60'
                   }`}
                   aria-label="Previous project"
@@ -302,7 +302,7 @@ export default function ProjectModal({
                   disabled={!hasNext}
                   className={`min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-accent ${
                     hasNext
-                      ? 'bg-white border-surface-border text-navy hover:bg-slate-50'
+                      ? 'bg-white border-surface-border text-navy hover:bg-surface'
                       : 'bg-surface border-surface-border/50 text-charcoal-400 cursor-not-allowed opacity-60'
                   }`}
                   aria-label="Next project"

@@ -103,7 +103,7 @@ export default function HomePage() {
           </span>
 
           {/* Large, Confident Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-navy tracking-tight leading-[1.12]">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-navy tracking-tight leading-[1.12]">
             Digital solutions built around your business.
           </h1>
 
@@ -133,74 +133,74 @@ export default function HomePage() {
 
           {/* Workspace Preview Visual Card — "Today at a glance" (Approved Prototype) */}
           <div
-            className="mt-12 sm:mt-14 max-w-xl mx-auto bg-white rounded-3xl border border-surface-border shadow-elevated p-6 sm:p-8 text-left transition-all"
+            className="mt-12 sm:mt-14 max-w-xl mx-auto bg-white rounded-3xl border border-surface-border shadow-elevated p-4 sm:p-8 text-left transition-all"
             role="region"
             aria-label="Campus Grid Workspace Dashboard Preview"
           >
             {/* Window / Dashboard Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-surface-border">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-surface-border">
+              <div className="min-w-0">
                 <span className="text-xs font-semibold text-accent block">Project Hub</span>
-                <h3 className="text-xl font-bold font-heading text-navy mt-0.5">
+                <h3 className="text-lg sm:text-xl font-bold font-heading text-navy mt-0.5">
                   Today at a glance
                 </h3>
               </div>
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" aria-hidden="true" />
+              <span className="text-xs font-semibold text-accent-dark bg-accent-light px-2.5 py-1 rounded-full border border-accent-subtle flex items-center gap-1.5 flex-shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
                 <span>Live</span>
               </span>
             </div>
 
             {/* Practical Workspace Items */}
             <div className="mt-5 space-y-3">
-              <div className="p-3.5 rounded-2xl bg-surface/70 border border-surface-border flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="p-3.5 rounded-2xl bg-surface/70 border border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <div className="w-8 h-8 rounded-xl bg-accent-light flex items-center justify-center text-accent flex-shrink-0" aria-hidden="true">
                     <Check className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-sm font-bold font-heading text-navy block truncate">Client Portal Redesign</span>
-                    <span className="text-xs text-charcoal-500 block truncate">Milestone 3 approved by client</span>
+                    <span className="text-sm font-bold font-heading text-navy block sm:truncate">Client Portal Redesign</span>
+                    <span className="text-xs text-charcoal-500 block sm:truncate">Milestone 3 approved by client</span>
                   </div>
                 </div>
-                <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md flex-shrink-0 border border-emerald-200">
+                <span className="self-start sm:self-center ml-11 sm:ml-0 text-[11px] font-semibold text-accent-dark bg-accent-light px-2.5 py-0.5 rounded-md flex-shrink-0 border border-accent-subtle">
                   Completed
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-surface/70 border border-surface-border flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="p-3.5 rounded-2xl bg-surface/70 border border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <div className="w-8 h-8 rounded-xl bg-accent-light flex items-center justify-center text-accent flex-shrink-0" aria-hidden="true">
                     <MessageSquare className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-sm font-bold font-heading text-navy block truncate">Customer Inquiries</span>
-                    <span className="text-xs text-charcoal-500 block truncate">All messages answered in under 24h</span>
+                    <span className="text-sm font-bold font-heading text-navy block sm:truncate">Customer Inquiries</span>
+                    <span className="text-xs text-charcoal-500 block sm:truncate">All messages answered in under 24h</span>
                   </div>
                 </div>
-                <span className="text-[11px] font-semibold text-accent bg-accent-light px-2.5 py-0.5 rounded-md flex-shrink-0 border border-accent/20">
+                <span className="self-start sm:self-center ml-11 sm:ml-0 text-[11px] font-semibold text-accent bg-accent-light px-2.5 py-0.5 rounded-md flex-shrink-0 border border-accent/20">
                   100% Up to date
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-surface/70 border border-surface-border flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="p-3.5 rounded-2xl bg-surface/70 border border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <div className="w-8 h-8 rounded-xl bg-accent-light flex items-center justify-center text-accent flex-shrink-0" aria-hidden="true">
                     <Smartphone className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-sm font-bold font-heading text-navy block truncate">Patient Mobile App</span>
-                    <span className="text-xs text-charcoal-500 block truncate">Cross-device testing in progress</span>
+                    <span className="text-sm font-bold font-heading text-navy block sm:truncate">Patient Mobile App</span>
+                    <span className="text-xs text-charcoal-500 block sm:truncate">Cross-device testing in progress</span>
                   </div>
                 </div>
-                <span className="text-[11px] font-semibold text-charcoal-600 bg-surface px-2.5 py-0.5 rounded-md flex-shrink-0 border border-surface-border">
+                <span className="self-start sm:self-center ml-11 sm:ml-0 text-[11px] font-semibold text-charcoal-600 bg-surface px-2.5 py-0.5 rounded-md flex-shrink-0 border border-surface-border">
                   Testing
                 </span>
               </div>
             </div>
 
             {/* Bottom Status */}
-            <div className="mt-5 pt-4 border-t border-surface-border flex items-center justify-between text-xs text-charcoal-500 font-medium">
+            <div className="mt-5 pt-4 border-t border-surface-border flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-500 font-medium">
               <span>Campus Grid Active Workspace</span>
               <span className="text-accent font-semibold">Reliable Delivery</span>
             </div>
@@ -335,7 +335,7 @@ export default function HomePage() {
           </div>
 
           {/* Active Workflow Card Preview */}
-          <div className="mt-10 max-w-4xl mx-auto bg-white rounded-3xl border border-surface-border p-8 sm:p-12 shadow-card">
+          <div className="mt-10 max-w-4xl mx-auto bg-white rounded-3xl border border-surface-border p-5 sm:p-8 lg:p-12 shadow-card">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <span className="text-xs font-semibold text-accent uppercase tracking-wider">

@@ -7,29 +7,29 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
     switch (project.visualTheme) {
       case 'portal':
         return (
-          <div className="w-full h-44 bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
+          <div className="w-full min-h-[11rem] bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
             {/* Clean Browser / App Window Chrome */}
-            <div className="flex items-center justify-between pb-2 border-b border-surface-border">
-              <div className="flex items-center space-x-1.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-charcoal-300" />
-                <div className="w-2.5 h-2.5 rounded-full bg-charcoal-300" />
-                <div className="w-2.5 h-2.5 rounded-full bg-charcoal-300" />
-                <span className="ml-2 text-[10px] font-medium text-charcoal-500">portal.client-hub.com</span>
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-surface-border">
+              <div className="flex items-center space-x-1.5 min-w-0">
+                <div className="w-2.5 h-2.5 rounded-full bg-charcoal-300 flex-shrink-0" />
+                <div className="w-2.5 h-2.5 rounded-full bg-charcoal-300 flex-shrink-0" />
+                <div className="w-2.5 h-2.5 rounded-full bg-charcoal-300 flex-shrink-0" />
+                <span className="ml-2 text-[10px] font-medium text-charcoal-500 truncate">portal.client-hub.com</span>
               </div>
-              <span className="text-[10px] font-medium text-accent bg-white px-2 py-0.5 rounded border border-surface-border">
+              <span className="text-[10px] font-medium text-accent bg-white px-2 py-0.5 rounded border border-surface-border flex-shrink-0">
                 Client Portal
               </span>
             </div>
 
             {/* Dashboard Mockup Layout */}
-            <div className="grid grid-cols-3 gap-2 py-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 py-2">
               <div className="bg-white p-2.5 rounded border border-surface-border shadow-subtle">
                 <span className="text-[9px] text-charcoal-500 block">Milestones Completed</span>
                 <span className="text-sm font-bold text-navy mt-0.5 block">8 / 10</span>
               </div>
               <div className="bg-white p-2.5 rounded border border-surface-border shadow-subtle">
                 <span className="text-[9px] text-charcoal-500 block">Invoices Paid</span>
-                <span className="text-sm font-bold text-emerald-700 mt-0.5 block">100% Up to Date</span>
+                <span className="text-sm font-bold text-navy mt-0.5 block">100% Up to Date</span>
               </div>
               <div className="bg-white p-2.5 rounded border border-surface-border shadow-subtle">
                 <span className="text-[9px] text-charcoal-500 block">Active Sprints</span>
@@ -37,7 +37,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-charcoal-500">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-charcoal-500">
               <span>Secure Role-Based Access</span>
               <span className="text-accent font-medium">Stripe Payments Enabled</span>
             </div>
@@ -46,7 +46,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
 
       case 'mobile':
         return (
-          <div className="w-full h-44 bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
+          <div className="w-full min-h-[11rem] bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
             <div className="flex items-center justify-between pb-2 border-b border-surface-border">
               <div className="flex items-center gap-1.5 text-xs text-navy font-semibold">
                 <Smartphone className="w-3.5 h-3.5 text-accent" />
@@ -56,11 +56,11 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
             </div>
 
             <div className="flex items-center justify-center py-2">
-              <div className="w-48 bg-white p-2.5 rounded-lg border border-surface-border shadow-subtle text-center">
+              <div className="w-full max-w-[13rem] bg-white p-2.5 rounded-lg border border-surface-border shadow-subtle text-center">
                 <span className="text-[10px] text-charcoal-500 block">Next Doctor Appointment</span>
                 <span className="text-xs font-bold text-navy mt-0.5 block">Dr. Sarah Adams — 10:30 AM</span>
                 <div className="mt-1.5 flex justify-center gap-2">
-                  <span className="text-[9px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-medium border border-emerald-200">
+                  <span className="text-[9px] bg-accent-light text-accent-dark px-2 py-0.5 rounded font-medium border border-accent-subtle">
                     Confirmed
                   </span>
                   <span className="text-[9px] bg-surface text-charcoal-600 px-2 py-0.5 rounded font-medium border border-surface-border">
@@ -70,7 +70,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-charcoal-500">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-charcoal-500">
               <span>60-Second Booking Flow</span>
               <span className="text-accent font-medium">Digital Intake Forms</span>
             </div>
@@ -79,13 +79,13 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
 
       case 'logistics':
         return (
-          <div className="w-full h-44 bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
+          <div className="w-full min-h-[11rem] bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
             <div className="flex items-center justify-between pb-2 border-b border-surface-border">
               <div className="flex items-center gap-1.5 text-xs text-navy font-semibold">
                 <Truck className="w-3.5 h-3.5 text-accent" />
                 <span>Dispatch & Route Board</span>
               </div>
-              <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+              <span className="text-[10px] font-medium text-accent-dark bg-accent-light px-2 py-0.5 rounded border border-accent-subtle">
                 35 Drivers Active
               </span>
             </div>
@@ -101,7 +101,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-charcoal-500">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-charcoal-500">
               <span>Turn-by-Turn Mobile View</span>
               <span className="text-navy font-medium">Zero Lost Packages</span>
             </div>
@@ -110,7 +110,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
 
       case 'ai':
         return (
-          <div className="w-full h-44 bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
+          <div className="w-full min-h-[11rem] bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
             <div className="flex items-center justify-between pb-2 border-b border-surface-border">
               <div className="flex items-center gap-1.5 text-xs text-navy font-semibold">
                 <BrainCircuit className="w-3.5 h-3.5 text-accent" />
@@ -130,7 +130,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
               <span className="text-[9px] text-charcoal-400 block mt-1">Source: Operations_Manual_2026.pdf (Page 14)</span>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-charcoal-500">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-charcoal-500">
               <span>Indexed Company Documents</span>
               <span className="text-accent font-medium">Exact Source Citations</span>
             </div>
@@ -139,7 +139,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
 
       case 'commerce':
         return (
-          <div className="w-full h-44 bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
+          <div className="w-full min-h-[11rem] bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
             <div className="flex items-center justify-between pb-2 border-b border-surface-border">
               <div className="flex items-center gap-1.5 text-xs text-navy font-semibold">
                 <ShoppingBag className="w-3.5 h-3.5 text-accent" />
@@ -148,7 +148,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
               <span className="text-[10px] font-medium text-charcoal-500">Mobile Optimized</span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 py-2 text-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 py-2 text-center">
               <div className="bg-white p-2 rounded border border-surface-border">
                 <span className="text-[9px] text-charcoal-500 block">Catalog</span>
                 <span className="text-xs font-bold text-navy mt-0.5 block">Instant Filter</span>
@@ -159,11 +159,11 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
               </div>
               <div className="bg-white p-2 rounded border border-surface-border">
                 <span className="text-[9px] text-charcoal-500 block">Payments</span>
-                <span className="text-xs font-bold text-emerald-700 mt-0.5 block">Apple Pay</span>
+                <span className="text-xs font-bold text-navy mt-0.5 block">Apple Pay</span>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-charcoal-500">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-charcoal-500">
               <span>Fast Mobile Page Speeds</span>
               <span className="text-accent font-medium">Automated Inventory</span>
             </div>
@@ -172,7 +172,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
 
       default:
         return (
-          <div className="w-full h-44 bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
+          <div className="w-full min-h-[11rem] bg-surface-muted p-4 relative overflow-hidden flex flex-col justify-between border-b border-surface-border">
             <div className="flex items-center justify-between pb-2 border-b border-surface-border">
               <div className="flex items-center gap-1.5 text-xs text-navy font-semibold">
                 <Layout className="w-3.5 h-3.5 text-accent" />
@@ -193,7 +193,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-[11px] text-charcoal-500">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-charcoal-500">
               <span>120+ Reusable Components</span>
               <span className="text-accent font-medium">Tested with Real Users</span>
             </div>
