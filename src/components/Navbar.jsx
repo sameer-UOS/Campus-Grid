@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import Logo from './Logo';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -108,14 +107,29 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-surface-border transition-all duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
+        <div className="flex items-center justify-between gap-3 lg:gap-6 h-20">
+          {/* Logo & Company Name */}
           <div className="flex-shrink-0">
-            <Logo />
+            <Link
+              to="/"
+              aria-label="Campus Grid homepage"
+              className="inline-flex items-center gap-2.5 sm:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-lg"
+            >
+              <img
+                src="/images/campus-grid-logo.webp"
+                alt="Campus Grid"
+                width={550}
+                height={548}
+                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105 flex-shrink-0"
+              />
+              <span className="font-heading font-bold text-navy text-base sm:text-lg lg:text-xl tracking-tight whitespace-nowrap">
+                Campus Grid
+              </span>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Main Navigation">
+          <nav className="hidden md:flex flex-1 items-center justify-center md:space-x-0.5 lg:space-x-1.5 min-w-0" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
@@ -123,7 +137,7 @@ export default function Navbar() {
                   key={link.path}
                   to={link.path}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-4 py-2 text-sm font-medium rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                  className={`px-2.5 lg:px-4 py-2 text-sm font-medium rounded-full whitespace-nowrap transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                     isActive
                       ? 'text-navy font-semibold bg-surface'
                       : 'text-charcoal-600 hover:text-navy hover:bg-surface/60'
@@ -136,10 +150,10 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Action: Clean Rounded Pill Button */}
-          <div className="hidden md:flex items-center space-x-3">
+          <div className="hidden md:flex items-center flex-shrink-0">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-navy hover:bg-navy-700 active:bg-navy-900 rounded-full transition-all shadow-subtle hover:shadow-card focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+              className="inline-flex items-center justify-center gap-2 px-4 lg:px-5 py-2.5 text-sm font-semibold text-white bg-navy hover:bg-navy-700 active:bg-navy-900 rounded-full whitespace-nowrap transition-all shadow-subtle hover:shadow-card focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
             >
               <span>Get started</span>
               <ArrowRight className="w-4 h-4 text-accent-light" />
