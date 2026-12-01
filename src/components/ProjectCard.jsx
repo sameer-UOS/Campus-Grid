@@ -206,7 +206,7 @@ export default function ProjectCard({ project = {}, onViewDetails }) {
   const technologies = Array.isArray(project.technologies) ? project.technologies : [];
 
   return (
-    <div className="bg-white rounded-2xl border border-surface-border overflow-hidden hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between group h-full">
+    <div className="bg-white rounded-2xl border border-surface-border overflow-hidden hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between group h-full">
       <div>
         {/* Visual Preview — Image or Interactive Vector Chrome */}
         {project.image ? (

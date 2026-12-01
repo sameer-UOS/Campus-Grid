@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import FAQAccordion from '../components/FAQAccordion';
+import Reveal from '../components/Reveal';
 import { servicesData, serviceFAQs } from '../data/servicesData';
 
 // Map icon string names to Lucide icon components
@@ -65,10 +66,10 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-surface">
       {/* SECTION 1 — SERVICES HERO */}
-      <section className="bg-white border-b border-surface-border py-16 sm:py-20 lg:py-24">
+      <section className="bg-white bg-grid-subtle border-b border-surface-border py-16 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="badge-label mb-4">
+          <div className="max-w-3xl mx-auto text-center animate-heroUp">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-accent-light/70 border border-accent-subtle text-xs sm:text-sm font-semibold text-accent tracking-wide mb-4">
               Services &amp; Capabilities
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
@@ -148,11 +149,11 @@ export default function ServicesPage() {
               const IconComponent = serviceIconMap[service.icon] || Globe;
 
               return (
-                <article
-                  key={service.id}
-                  id={service.id}
-                  className="scroll-mt-28 bg-white rounded-3xl border border-surface-border p-6 sm:p-10 lg:p-12 hover:border-accent/40 hover:shadow-card transition-all"
-                >
+                <Reveal key={service.id} delay={index < 2 ? index * 60 : 0}>
+                  <article
+                    id={service.id}
+                    className="scroll-mt-28 bg-white rounded-3xl border border-surface-border p-6 sm:p-10 lg:p-12 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300"
+                  >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                     {/* Left Column: Metadata, Title, Description, and Problem/Expectation */}
                     <div className="lg:col-span-7 space-y-5">
@@ -241,7 +242,8 @@ export default function ServicesPage() {
                       </div>
                     </div>
                   </div>
-                </article>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
@@ -259,13 +261,13 @@ export default function ServicesPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-12">
-            {deliveryPillars.map((pillar) => {
+            {deliveryPillars.map((pillar, idx) => {
               const PillarIcon = pillar.icon;
               return (
-                <div
-                  key={pillar.step}
-                  className="bg-surface rounded-3xl border border-surface-border p-6 sm:p-8 flex flex-col justify-between hover:border-accent/40 hover:shadow-subtle transition-all"
-                >
+                <Reveal key={pillar.step} delay={idx * 70} className="h-full">
+                  <div
+                    className="bg-surface rounded-3xl border border-surface-border p-6 sm:p-8 flex flex-col justify-between h-full hover:-translate-y-1 hover:border-accent/40 hover:shadow-card transition-all duration-300"
+                  >
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <div className="w-12 h-12 rounded-2xl bg-white text-navy flex items-center justify-center shadow-subtle border border-surface-border">
@@ -283,7 +285,8 @@ export default function ServicesPage() {
                       {pillar.description}
                     </p>
                   </div>
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
@@ -300,16 +303,19 @@ export default function ServicesPage() {
             centered={true}
           />
 
-          <div className="mt-12 bg-white rounded-3xl border border-surface-border p-6 sm:p-10 shadow-card">
-            <FAQAccordion items={serviceFAQs} />
-          </div>
+          <Reveal>
+            <div className="mt-12 bg-white rounded-3xl border border-surface-border p-6 sm:p-10 shadow-card">
+              <FAQAccordion items={serviceFAQs} />
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* SECTION 5 — CLOSING CTA */}
       <section className="py-20 lg:py-28 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-navy rounded-3xl p-8 sm:p-12 lg:p-16 text-center text-white relative overflow-hidden shadow-card">
+          <Reveal>
+            <div className="bg-navy rounded-3xl p-8 sm:p-12 lg:p-16 text-center text-white relative overflow-hidden shadow-card">
             <span className="inline-block text-xs font-semibold uppercase tracking-wider text-accent-light mb-3">
               Start the Conversation
             </span>
@@ -347,6 +353,7 @@ export default function ServicesPage() {
               </a>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>

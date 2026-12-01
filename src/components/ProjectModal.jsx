@@ -132,7 +132,7 @@ export default function ProjectModal({
         ref={modalRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-elevated border border-surface-border relative focus:outline-none"
+        className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-elevated border border-surface-border relative focus:outline-none animate-modalIn"
       >
         {/* Modal Header */}
         <div className="bg-navy p-5 sm:p-8 text-white relative">

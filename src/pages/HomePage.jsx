@@ -22,6 +22,7 @@ import ServiceCard from '../components/ServiceCard';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
 import FAQAccordion from '../components/FAQAccordion';
+import Reveal from '../components/Reveal';
 import { servicesData } from '../data/servicesData';
 import { portfolioData } from '../data/portfolioData';
 import { workingPrinciples, workingProcess, commonFAQs } from '../data/aboutData';
@@ -95,10 +96,10 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-surface">
       {/* HERO SECTION — Clean, Human-Centered Corporate Presentation */}
-      <section className="bg-white border-b border-surface-border pt-16 pb-20 lg:pt-24 lg:pb-28 text-center overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white bg-grid-subtle border-b border-surface-border pt-16 pb-20 lg:pt-24 lg:pb-28 text-center overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-heroUp">
           {/* Small Blue Brand Label */}
-          <span className="inline-block text-xs sm:text-sm font-semibold text-accent tracking-wide mb-4">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-accent-light/70 border border-accent-subtle text-xs sm:text-sm font-semibold text-accent tracking-wide mb-5">
             Software & Digital Solutions by Campus Grid
           </span>
 
@@ -276,8 +277,10 @@ export default function HomePage() {
 
           {/* 8 Consistent Service Cards in Balanced Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {servicesData.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+            {servicesData.map((service, idx) => (
+              <Reveal key={service.id} delay={(idx % 4) * 60} className="h-full">
+                <ServiceCard service={service} />
+              </Reveal>
             ))}
           </div>
 
@@ -335,8 +338,9 @@ export default function HomePage() {
           </div>
 
           {/* Active Workflow Card Preview */}
-          <div className="mt-10 max-w-4xl mx-auto bg-white rounded-3xl border border-surface-border p-5 sm:p-8 lg:p-12 shadow-card">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <Reveal>
+            <div className="mt-10 max-w-4xl mx-auto bg-white rounded-3xl border border-surface-border p-5 sm:p-8 lg:p-12 shadow-card">
+              <div key={activeWorkflowTab} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fadeIn">
               <div className="lg:col-span-7 space-y-4">
                 <span className="text-xs font-semibold text-accent uppercase tracking-wider">
                   Campus Grid Capability
@@ -389,6 +393,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -412,12 +417,13 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-            {featuredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onViewDetails={(p) => setActiveProject(p)}
-              />
+            {featuredProjects.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 70} className="h-full">
+                <ProjectCard
+                  project={project}
+                  onViewDetails={(p) => setActiveProject(p)}
+                />
+              </Reveal>
             ))}
           </div>
 
@@ -453,13 +459,13 @@ export default function HomePage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12 sm:mt-16 items-stretch">
-            {workingPrinciples.map((item) => {
+            {workingPrinciples.map((item, idx) => {
               const IconComp = principleIcons[item.icon] || Code2;
               return (
-                <div
-                  key={item.number}
-                  className="bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full group"
-                >
+                <Reveal key={item.number} delay={(idx % 3) * 70} className="h-full">
+                  <div
+                    className="bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full group"
+                  >
                   <div>
                     {/* Header with Icon and Principle Index */}
                     <div className="flex items-center justify-between mb-5">
@@ -478,7 +484,8 @@ export default function HomePage() {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
@@ -501,13 +508,12 @@ export default function HomePage() {
             <div className="hidden lg:block absolute top-14 left-16 right-16 h-0.5 bg-surface-border -z-0" aria-hidden="true" />
 
             <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-stretch list-none p-0 m-0">
-              {workingProcess.map((step) => {
+              {workingProcess.map((step, idx) => {
                 const IconComp = processIcons[step.icon] || Code2;
                 return (
-                  <li
-                    key={step.step}
-                    className="relative bg-surface rounded-2xl border border-surface-border p-7 sm:p-8 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full group"
-                  >
+                  <li key={step.step} className="h-full">
+                    <Reveal delay={idx * 70} className="h-full">
+                      <div className="relative bg-surface rounded-2xl border border-surface-border p-7 sm:p-8 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full group">
                     <div>
                       {/* Step Number & Icon Header */}
                       <div className="flex items-center justify-between mb-6">
@@ -532,6 +538,8 @@ export default function HomePage() {
                         {step.description}
                       </p>
                     </div>
+                      </div>
+                    </Reveal>
                   </li>
                 );
               })}
@@ -550,7 +558,8 @@ export default function HomePage() {
             centered={true}
           />
 
-          <div className="mt-12 bg-white rounded-3xl border border-surface-border p-6 sm:p-10 shadow-card">
+          <Reveal>
+            <div className="mt-12 bg-white rounded-3xl border border-surface-border p-6 sm:p-10 shadow-card">
             <FAQAccordion items={commonFAQs} />
 
             {/* In-Section Contact CTA */}
@@ -572,13 +581,15 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
       {/* FINAL CONTACT CTA SECTION (Level 4.7) */}
       <section id="contact-cta" className="py-20 lg:py-28 bg-white border-b border-surface-border" aria-label="Start a Project">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-surface rounded-3xl border border-surface-border p-8 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-subtle">
+          <Reveal>
+            <div className="bg-surface rounded-3xl border border-surface-border p-8 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-card">
             {/* Small Brand Pill */}
             <span className="inline-block text-xs sm:text-sm font-semibold text-accent tracking-wide uppercase mb-3">
               Campus Grid Partnership
@@ -629,6 +640,7 @@ export default function HomePage() {
               </span>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 

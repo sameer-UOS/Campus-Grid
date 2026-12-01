@@ -11,6 +11,7 @@ import {
 import SectionHeader from '../components/SectionHeader';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
+import Reveal from '../components/Reveal';
 import { portfolioData } from '../data/portfolioData';
 
 export default function PortfolioPage() {
@@ -54,10 +55,10 @@ export default function PortfolioPage() {
   return (
     <div className="min-h-screen bg-surface">
       {/* SECTION 1 — PORTFOLIO HERO */}
-      <section className="bg-white border-b border-surface-border py-16 sm:py-20 lg:py-24">
+      <section className="bg-white bg-grid-subtle border-b border-surface-border py-16 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <span className="badge-label mb-4">
+          <div className="max-w-3xl mx-auto text-center animate-heroUp">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-accent-light/70 border border-accent-subtle text-xs sm:text-sm font-semibold text-accent tracking-wide mb-4">
               Work &amp; Case Studies
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
@@ -157,12 +158,13 @@ export default function PortfolioPage() {
           {/* Projects Grid or Empty State */}
           {filteredProjects.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {filteredProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  onViewDetails={(p) => setActiveProject(p)}
-                />
+              {filteredProjects.map((project, idx) => (
+                <Reveal key={project.id} delay={(idx % 3) * 70} className="h-full">
+                  <ProjectCard
+                    project={project}
+                    onViewDetails={(p) => setActiveProject(p)}
+                  />
+                </Reveal>
               ))}
             </div>
           ) : (
@@ -204,7 +206,8 @@ export default function PortfolioPage() {
       {/* SECTION 5 — CLOSING CTA */}
       <section className="py-20 lg:py-28 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-navy rounded-3xl p-8 sm:p-12 lg:p-16 text-center text-white relative overflow-hidden shadow-card">
+          <Reveal>
+            <div className="bg-navy rounded-3xl p-8 sm:p-12 lg:p-16 text-center text-white relative overflow-hidden shadow-card">
             <span className="inline-block text-xs font-semibold uppercase tracking-wider text-accent-light mb-3">
               Start the Conversation
             </span>
@@ -242,6 +245,7 @@ export default function PortfolioPage() {
               </a>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>

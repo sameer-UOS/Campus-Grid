@@ -27,7 +27,7 @@ export default function ServiceCard({ service = {} }) {
   const IconComponent = iconMap[service.icon] || Code2;
 
   return (
-    <div className="group bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full">
+    <div className="group bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full">
       <div>
         {/* Soft Rounded Icon Container (ZamaApp Style) */}
         <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-navy group-hover:bg-accent-light group-hover:text-accent transition-colors mb-5">

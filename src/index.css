@@ -68,6 +68,12 @@
   .badge-label {
     @apply inline-block text-xs sm:text-sm font-semibold text-accent tracking-wide mb-3;
   }
+
+  /* Subtle architectural dot grid using Soft Blue (#4776A8) at low opacity */
+  .bg-grid-subtle {
+    background-image: radial-gradient(rgba(71, 118, 168, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
 }
 
 /* Custom crisp scrollbar */
@@ -107,8 +113,38 @@
   }
 }
 
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out;
+}
+
+.animate-heroUp {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modalIn {
+  animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Respect user reduced-motion preferences */

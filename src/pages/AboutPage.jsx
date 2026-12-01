@@ -15,6 +15,7 @@ import {
   Mail
 } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
+import Reveal from '../components/Reveal';
 import { companyValues } from '../data/aboutData';
 
 const valueIcons = {
@@ -55,9 +56,9 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-surface">
       {/* 1. ABOUT HERO */}
-      <section className="bg-white border-b border-surface-border py-16 lg:py-24 text-center overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="inline-block text-xs sm:text-sm font-semibold text-accent tracking-wide uppercase mb-3">
+      <section className="bg-white bg-grid-subtle border-b border-surface-border py-16 lg:py-24 text-center overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-heroUp">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-accent-light/70 border border-accent-subtle text-xs sm:text-sm font-semibold text-accent tracking-wide uppercase mb-4">
             About Campus Grid
           </span>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-navy tracking-tight leading-[1.15]">
@@ -123,7 +124,8 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="bg-white p-8 sm:p-10 rounded-3xl border border-surface-border shadow-card space-y-6">
+              <Reveal delay={80}>
+                <div className="bg-white p-6 sm:p-10 rounded-3xl border border-surface-border shadow-card space-y-6">
                 <div className="border-b border-surface-border pb-5">
                   <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1">
                     What We Stand For
@@ -173,7 +175,8 @@ export default function AboutPage() {
                     </div>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -191,7 +194,8 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 items-stretch">
             {/* Mission Card */}
-            <div className="bg-surface rounded-3xl border border-surface-border p-8 sm:p-10 flex flex-col justify-between h-full">
+            <Reveal className="h-full">
+              <div className="bg-surface rounded-3xl border border-surface-border p-8 sm:p-10 flex flex-col justify-between h-full hover:border-accent/40 hover:shadow-card transition-all duration-300">
               <div>
                 <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2">
                   Our Mission
@@ -206,10 +210,12 @@ export default function AboutPage() {
               <div className="mt-8 pt-6 border-t border-surface-border text-xs text-charcoal-500 font-mono font-medium">
                 PRACTICAL · RELIABLE · TRANSPARENT
               </div>
-            </div>
+              </div>
+            </Reveal>
 
             {/* Vision Card */}
-            <div className="bg-white rounded-3xl border border-surface-border p-8 sm:p-10 flex flex-col justify-between shadow-card h-full">
+            <Reveal delay={80} className="h-full">
+              <div className="bg-white rounded-3xl border border-surface-border border-t-4 border-t-accent p-8 sm:p-10 flex flex-col justify-between shadow-card hover:shadow-card-hover transition-all duration-300 h-full">
               <div>
                 <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2">
                   Our Vision
@@ -224,7 +230,8 @@ export default function AboutPage() {
               <div className="mt-8 pt-6 border-t border-surface-border text-xs text-charcoal-500 font-mono font-medium">
                 LONG-TERM COLLABORATION · LASTING QUALITY
               </div>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -240,13 +247,13 @@ export default function AboutPage() {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-12 sm:mt-16 items-stretch">
-            {approachPillars.map((pillar) => {
+            {approachPillars.map((pillar, idx) => {
               const IconComp = pillar.icon;
               return (
-                <div
-                  key={pillar.step}
-                  className="bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full group"
-                >
+                <Reveal key={pillar.step} delay={idx * 70} className="h-full">
+                  <div
+                    className="bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full group"
+                  >
                   <div>
                     <div className="flex items-center justify-between mb-5">
                       <span className="text-2xl font-extrabold font-mono text-accent tracking-tight">
@@ -264,7 +271,8 @@ export default function AboutPage() {
                       {pillar.description}
                     </p>
                   </div>
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
@@ -285,10 +293,10 @@ export default function AboutPage() {
             {companyValues.map((val, idx) => {
               const IconComp = valueIcons[val.icon] || CheckCircle;
               return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:border-accent/40 hover:shadow-card transition-all flex flex-col justify-between h-full group"
-                >
+                <Reveal key={idx} delay={idx * 70} className="h-full">
+                  <div
+                    className="bg-white rounded-2xl border border-surface-border p-7 sm:p-8 hover:-translate-y-1 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 flex flex-col justify-between h-full group"
+                  >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-navy group-hover:bg-accent-light group-hover:text-accent transition-colors mb-5">
                       <IconComp className="w-6 h-6 text-accent stroke-[1.75]" aria-hidden="true" />
@@ -303,7 +311,8 @@ export default function AboutPage() {
                       {val.description}
                     </p>
                   </div>
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
@@ -313,7 +322,8 @@ export default function AboutPage() {
       {/* 6. CLOSING CTA */}
       <section className="py-20 lg:py-28 bg-surface">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-surface-border p-6 sm:p-12 lg:p-16 text-center shadow-card">
+          <Reveal>
+            <div className="bg-white rounded-3xl border border-surface-border p-6 sm:p-12 lg:p-16 text-center shadow-card">
             <span className="inline-block text-xs sm:text-sm font-semibold text-accent tracking-wide uppercase mb-3">
               Let's Connect
             </span>
@@ -349,6 +359,7 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>
